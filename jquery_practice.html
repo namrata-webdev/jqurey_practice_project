@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf2ff;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2456a6;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+        }
+
+        .gender input {
+            width: auto;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .submit {
+            background: #2456a6;
+        }
+
+        .reset {
+            background: #777;
+        }
+
+        #message {
+            text-align: center;
+            color: green;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Registration Form</h2>
+
+    <form id="studentForm">
+
+        <label>Student Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label>Father Name</label>
+        <input type="text" id="father" placeholder="Enter father name">
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter email">
+
+        <label>Mobile Number</label>
+        <input type="tel" id="mobile" placeholder="Enter mobile number">
+
+        <label>Gender</label>
+        <div class="gender">
+            <input type="radio" name="gender" value="Male"> Male
+            <input type="radio" name="gender" value="Female"> Female
+        </div>
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+
+        <label>Select Course</label>
+        <select id="course">
+            <option value="">Select Course</option>
+            <option>B.Tech</option>
+            <option>BCA</option>
+            <option>MCA</option>
+            <option>BBA</option>
+        </select>
+
+        <label>Address</label>
+        <textarea id="address" placeholder="Enter your address"></textarea>
+
+        <button type="submit" class="submit">Register</button>
+        <button type="reset" class="reset">Reset</button>
+
+    </form>
+
+    <div id="message"></div>
+
+</div>
+
+<script>
+
+$(document).ready(function() {
+
+    $("#studentForm").submit(function(event) {
+
+        event.preventDefault();
+
+        let name = $("#name").val();
+        let father = $("#father").val();
+        let email = $("#email").val();
+        let mobile = $("#mobile").val();
+        let gender = $("input[name='gender']:checked").val();
+        let dob = $("#dob").val();
+        let course = $("#course").val();
+        let address = $("#address").val();
+
+        if(name == "" || father == "" || email == "" ||
+           mobile == "" || !gender || dob == "" ||
+           course == "" || address == "") {
+
+            alert("Please fill all fields!");
+        }
+        else if(!/^[0-9]{10}$/.test(mobile)) {
+
+            alert("Enter valid 10 digit mobile number!");
+
+        }
+        else {
+
+            $("#message").text(
+                "Registration Successful! Welcome " + name
+            );
+
+            $("#studentForm")[0].reset();
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
